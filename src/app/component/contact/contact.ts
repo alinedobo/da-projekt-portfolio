@@ -2,15 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
     FormBuilder,
-    FormControl,
-    FormGroup,
     ReactiveFormsModule,
     Validators,
 } from '@angular/forms';
-import { CrudService } from '../../services/crud';
-import { TranslatePipe, TranslateDirective } from '@ngx-translate/core';
-import { HttpClient } from '@angular/common/http';
-import { JsonPipe } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-contact',
@@ -22,8 +17,6 @@ export class Contact {
     fb = inject(FormBuilder);
     classList = signal('overpass-16 white display-none');
     classListError = signal('overpass-16 white display-none');
-
-    private http = inject(HttpClient);
 
     contactform = this.fb.group({
         name: ['', [Validators.required, Validators.minLength(4)]],
@@ -84,8 +77,6 @@ export class Contact {
             }
 
             const result = await response.json();
-
-            console.log(result);
 
             return true;
 

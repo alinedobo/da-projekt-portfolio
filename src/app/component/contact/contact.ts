@@ -20,8 +20,6 @@ import { JsonPipe } from '@angular/common';
 })
 export class Contact {
     fb = inject(FormBuilder);
-    isChecked = false;
-    isDisabled = true;
     classList = signal('overpass-16 white display-none');
     classListError = signal('overpass-16 white display-none');
 
@@ -31,7 +29,7 @@ export class Contact {
         name: ['', [Validators.required, Validators.minLength(4)]],
         email: ['', [Validators.required, Validators.email]],
         message: ['', [Validators.required, Validators.minLength(5)]],
-        privacyCheckbox: ['', [Validators.required]],
+        privacyCheckbox: [false, [Validators.requiredTrue]],
     });
 
     ngOnInit() {
@@ -45,6 +43,9 @@ export class Contact {
             this.formUntouch();
             this.classList.set('overpass-16 white');
             this.classListError.set('display-none');
+            setTimeout(() => {
+                this.classList.set('display-none');
+            }, 3000);
         }
         else {
             this.classListError.set('overpass-16 red');
@@ -58,10 +59,6 @@ export class Contact {
 
     formUntouch() {
         this.contactform.markAsPristine();
-    }
-
-    toggleCheckbox() {
-        this.isChecked = !this.isChecked;
     }
 
     async sentToServer() : Promise<boolean>{

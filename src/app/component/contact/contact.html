@@ -46,19 +46,14 @@
                 }
             </div>
             <div class="display-flex-row" id="checkbox-div">
-                <input type="checkbox" id="checkbox" name="checkbox" value="" (click)="toggleCheckbox()" formControlName="privacyCheckbox">
+                <input type="checkbox" id="checkbox" name="checkbox" value="" formControlName="privacyCheckbox">
                 <label class="display-flex-row checkbox-label" for="checkbox">{{'contact.privacy-read' | translate}}
                     <div id="privacy-policy">
                         <a routerLink="/privacy">{{'contact.privacy-policy' | translate}}</a>
                     </div>
                     {{'contact.privacy-agree' | translate}}</label><br>
             </div>
-            @if(contactform.valid && isChecked){
-                <button type="submit">{{'contact.send' | translate}}</button>
-            }
-            @else {
-                <button [disabled]="isDisabled" type="submit">{{'contact.send' | translate}}</button>
-            }
+            <button [disabled]="!contactform.valid" type="submit">{{'contact.send' | translate}}</button>
             <p id="thank-you" [class]="classList()">{{'contact.confirmation' | translate}}</p>
             <p id="submit-error" [class]="classListError()">{{'contact.submit-error' | translate}}</p>
         </form>

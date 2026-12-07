@@ -10,7 +10,7 @@
             <p class="overpass-22 white">{{'contact.discuss-project-sub' | translate}}</p>
         </div>
         <form [formGroup]="contactform" id="contact-form" class="display-flex-column overpass-16 white form" (ngSubmit)="formSubmit()">
-            
+
             <div class="display-flex-column form-input-box">
                 <label class="input-field-label" for="name">{{'contact.name' | translate}}</label>
                 <input class="input-field" id="name" type="text" formControlName="name" placeholder="{{'contact.name-enter' | translate}}">
@@ -47,19 +47,20 @@
             </div>
             <div class="display-flex-row" id="checkbox-div">
                 <input type="checkbox" id="checkbox" name="checkbox" value="" (click)="toggleCheckbox()" formControlName="privacyCheckbox">
-                <label class="display-flex-row checkbox-label" for="checkbox">{{'contact.privacy-read' | translate}} 
+                <label class="display-flex-row checkbox-label" for="checkbox">{{'contact.privacy-read' | translate}}
                     <div id="privacy-policy">
-                        <a routerLink="/privacy">{{'contact.privacy-policy' | translate}}</a> 
+                        <a routerLink="/privacy">{{'contact.privacy-policy' | translate}}</a>
                     </div>
                     {{'contact.privacy-agree' | translate}}</label><br>
             </div>
             @if(contactform.valid && isChecked){
-                <button type="submit" (click)="formSubmit()">{{'contact.send' | translate}}</button>
+                <button type="submit">{{'contact.send' | translate}}</button>
             }
             @else {
                 <button [disabled]="isDisabled" type="submit">{{'contact.send' | translate}}</button>
             }
-            <p id="thank-you" [class]="classList">{{'contact.confirmation' | translate}}</p>
+            <p id="thank-you" [class]="classList()">{{'contact.confirmation' | translate}}</p>
+            <p id="submit-error" [class]="classListError()">{{'contact.submit-error' | translate}}</p>
         </form>
     </div>
     <div class="arrow-up">

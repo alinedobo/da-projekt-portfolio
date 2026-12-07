@@ -76,7 +76,8 @@
         "privacy-read": "I've read the",
         "privacy-policy": "privacy policy",
         "privacy-agree": "and agree to the processing of my data as outlined.",
-        "confirmation": "Thank you for your message."
+        "confirmation": "Thank you for your message.",
+        "submit-error": "Oops, something went wrong."
     },
     "legal": {
         "title": "Legal Notice",

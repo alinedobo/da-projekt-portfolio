@@ -76,7 +76,8 @@
         "privacy-read": "Ich habe die",
         "privacy-policy": "Datenschutzerklärung",
         "privacy-agree": "gelesen und stimme der darin beschriebenen Verarbeitung meiner Daten zu.",
-        "confirmation": "Vielen Dank für Ihre Nachricht."
+        "confirmation": "Vielen Dank für Ihre Nachricht.",
+        "submit-error": "Ups, fehlgeschlagen."
     },
     "legal": {
         "title": "Rechtliche Hinweise",
